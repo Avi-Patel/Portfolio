@@ -1,40 +1,70 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Avi Patel — Portfolio
 
-## Getting Started
+Personal portfolio of Avi Patel, Lead Product Engineer. A single-page, fully
+responsive site built with open-source tooling only.
 
-First, run the development server:
+**Stack:** Next.js 16 (Pages Router) · React 19 · TypeScript · Tailwind CSS 4 ·
+Motion · lucide-react
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000>.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+| Script              | What it does                        |
+| ------------------- | ----------------------------------- |
+| `npm run dev`       | Start the development server        |
+| `npm run build`     | Production build                    |
+| `npm run start`     | Serve the production build          |
+| `npm run lint`      | ESLint (Next.js core-web-vitals)    |
+| `npm run typecheck` | TypeScript type check               |
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+## Configuration
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` to the
+public origin of the deployed site. It is used for the canonical URL and the
+Open Graph image (`/api/og`) shown when the link is shared on LinkedIn or X.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Editing content
 
-## Learn More
+All copy lives in `src/constants/` so the components stay content-agnostic:
 
-To learn more about Next.js, take a look at the following resources:
+| File                           | Contents                                              |
+| ------------------------------ | ----------------------------------------------------- |
+| `src/constants/site.ts`        | Name, role, company, email, social and profile links  |
+| `src/constants/profile.ts`     | Hero copy, intro paragraphs, skills, education, hobbies |
+| `src/constants/experience.ts`  | Work history (roles, projects, highlights, skills)    |
+| `src/constants/navigation.ts`  | Section anchors shown in the navbar                   |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The hero photo is `public/avi-patel.jpg` (1200×1600). Replace it with any 3:4
+image.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## Project layout
 
-## Deploy on Vercel
+```
+src/
+  components/
+    sections/   Hero, About, Experience, Skills, Education, Contact
+    ui/         Reusable primitives (Section, Card, Pill, ButtonLink, Reveal…)
+    Navbar, Footer, Layout, Seo, Logo, SocialLinks, BackgroundFX
+  constants/    All site content
+  hooks/        useActiveSection, useScrolled
+  pages/        index (single page), api/og (Open Graph image)
+  styles/       globals.css — Tailwind theme tokens and base styles
+  utils/        Date helpers
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Legacy routes `/about-me` and `/my-experience` permanently redirect to the
+matching sections on the home page.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+## Notes
+
+- **Next.js is pinned to 16.3.8.** Next 16.4.0's Turbopack dev server has a
+  Pages Router chunking regression (modules missing at hydration, see
+  [vercel/next.js#99789](https://github.com/vercel/next.js/issues/99789)).
+  Production builds are unaffected. Bump the pin once a release includes the fix.
+- The `k8s/` folder is git-ignored and local only.

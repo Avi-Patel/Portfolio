@@ -37,3 +37,6 @@ next-env.d.ts
 
 # k8s
 /k8s
+
+# claude desktop app launch config
+/.claude/

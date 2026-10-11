@@ -1,108 +1,177 @@
-@import '~@sprinklrjs/spaceweb-themes/hyperspace/themeVars.min.css';
-@import '~@sprinklrjs/spaceweb-themes/utilities.min.css';
+@import "tailwindcss";
 
-html,
-body {
-  padding: 0;
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans,
-    Helvetica Neue, sans-serif;
-  font-size: 62.5%;
-  height: 100%;
+/* ---------------------------------------------------------------------------
+   Design tokens
+   Dark-first palette built around the amber accent used throughout the site.
+--------------------------------------------------------------------------- */
+@theme {
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, sans-serif;
+  --font-display:
+    var(--font-space-grotesk), var(--font-inter), ui-sans-serif, system-ui,
+    sans-serif;
+  --font-mono:
+    var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #050814;
+  --color-surface: #0b1020;
+  --color-surface-raised: #121a2e;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.16);
+  --color-fg: #e6e8ee;
+  --color-fg-muted: #9aa3b5;
+  --color-fg-subtle: #6b7489;
+  --color-accent: #fbbf24;
+  --color-accent-deep: #eab308;
+  --color-accent-soft: rgb(251 191 36 / 0.12);
+  --color-violet-glow: #6366f1;
+
+  --shadow-glow:
+    0 0 0 1px rgb(251 191 36 / 0.3), 0 18px 50px -18px rgb(251 191 36 / 0.45);
+  --shadow-card:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.04),
+    0 24px 60px -32px rgb(0 0 0 / 0.9);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-delayed: float 8s ease-in-out 1.5s infinite;
+  --animate-blink: blink 1.8s ease-in-out infinite;
+  --animate-scroll-cue: scroll-cue 1.8s ease-in-out infinite;
+  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pop: pop 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.3;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes scroll-cue {
+    0% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    70% {
+      transform: translateY(10px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+  }
 }
 
-body {
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  color: var(--spr-text-01);
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-line);
+  }
+
+  body {
+    @apply bg-canvas text-fg antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgb(251 191 36 / 0.3);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgb(255 255 255 / 0.14);
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+  }
 }
 
-body>div:first-child,
-div#__next {
-  height: 100%;
+/* ---------------------------------------------------------------------------
+   Utilities
+--------------------------------------------------------------------------- */
+@utility bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-a {
-  color: var(--spr-link);
-  text-decoration: none;
+@utility bg-dot-grid {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgb(255 255 255 / 0.07) 1px,
+    transparent 0
+  );
+  background-size: 28px 28px;
 }
 
-a:active,
-a:hover {
-  text-decoration: underline;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-.content-enter {
-  opacity: 0;
-  transform: translateY(150px);
-}
-
-.content-enter-active {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 600ms, transform 600ms;
-}
-
-.content-exit {
-  opacity: 1;
-}
-
-.content-exit-active {
-  opacity: 0;
-  transition: opacity 0s;
-}
-
-.content-appear {
-  opacity: 0;
-  transform: translateY(150px);
-}
-
-.content-appear-active {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 600ms, transform 600ms;
-}
-
-*:focus {
-  outline: none;
-}
-
-p {
-  margin: 0;
-}
-
-h1 {
-  font-size: 2em;
-  margin: 0.67em 0;
-}
-
-/*
-  temporary until the real-time notification designs are ready
-*/
-.realtime-popup-container .notif-marker {
-  display: none;
-}
-
-*::-webkit-scrollbar {
-  background-color: transparent;
-}
-
-*::-webkit-scrollbar-thumb {
-  background-color: darkgrey;
-  border: 4px solid transparent;
-  border-radius: 8px;
-  background-clip: padding-box;
-}
-
-/* by default, `-webkit-user-select: none` gets added in input[draggable="true"] for Safari. 
-  Need to give it specifically webkit-user-select: text; for Safari   
-  Ref: https://stackoverflow.com/questions/32192686/cannot-type-in-password-field-with-draggable-true-in-safari  */
-input[draggable='true'] {
-  -webkit-user-select: text;
-  user-select: text;
+@utility text-gradient-accent {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-accent) 0%,
+    #fde68a 45%,
+    var(--color-accent-deep) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
