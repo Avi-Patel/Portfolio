@@ -22,6 +22,7 @@ Open <http://localhost:3000>.
 | `npm run start`     | Serve the production build          |
 | `npm run lint`      | ESLint (Next.js core-web-vitals)    |
 | `npm run typecheck` | TypeScript type check               |
+| `npm run resume`    | Regenerate the résumé and cover-letter PDFs        |
 
 ## Configuration
 
@@ -39,9 +40,27 @@ All copy lives in `src/constants/` so the components stay content-agnostic:
 | `src/constants/profile.ts`     | Hero copy, intro paragraphs, skills, education, hobbies |
 | `src/constants/experience.ts`  | Work history (roles, projects, highlights, skills)    |
 | `src/constants/navigation.ts`  | Section anchors shown in the navbar                   |
+| `src/constants/resume.ts`      | Résumé-only content (headline, summary, skills, education) |
 
 The hero photo is `public/avi-patel.jpg` (1200×1600). Replace it with any 3:4
 image.
+
+## Résumé
+
+`Avi-Patel-Resume.pdf` at the repo root is the résumé. `/resume` renders it
+from the same constants as the site (`experience.ts` supplies `resumeBullets`
+per role; `resume.ts` holds the headline, summary, skills, education and
+achievements). After changing any of them, run `npm run resume`: it builds the
+site, serves it, prints `/resume` with headless Chrome, writes the PDF to the
+repo root and stops the server. Set `CHROME_PATH` if Chrome is not at the
+default macOS location. Commit the PDF with the content change so the site and
+the résumé never drift.
+
+`Avi-Patel-Cover-Letter.pdf` is produced the same way from `/cover-letter`;
+set the company, role and addressee in `src/constants/coverLetter.ts`.
+
+`predev` and `prebuild` copy both root PDFs into `public/` (git-ignored) so the
+site serves them at `/Avi-Patel-Resume.pdf` and `/Avi-Patel-Cover-Letter.pdf`.
 
 ## Project layout
 

@@ -97,6 +97,14 @@ export const Navbar = () => {
 
         <div className="hidden items-center gap-3 md:flex">
           <SocialLinks />
+          <ButtonLink
+            href={SITE.resume}
+            variant="secondary"
+            className="px-4 py-2 text-xs"
+            newTab
+          >
+            Résumé
+          </ButtonLink>
         </div>
 
         <button
@@ -151,10 +159,11 @@ export const Navbar = () => {
               <div className="mt-2 flex items-center justify-between border-t border-line pt-4">
                 <SocialLinks />
                 <ButtonLink
-                  href={`mailto:${SITE.email}`}
+                  href={SITE.resume}
                   className="px-4 py-2 text-xs"
+                  newTab
                 >
-                  Get in touch
+                  Résumé
                 </ButtonLink>
               </div>
             </Container>

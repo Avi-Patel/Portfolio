@@ -22,21 +22,23 @@ export const ButtonLink = ({
   variant = "primary",
   className,
   children,
+  newTab: forceNewTab = false,
 }: {
   href: string;
   variant?: Variant;
   className?: string;
   children: ReactNode;
+  newTab?: boolean;
 }) => {
   const external = isExternalHref(href);
-  const newTab = external && !href.startsWith("mailto:");
+  const newTab = forceNewTab || (external && !href.startsWith("mailto:"));
 
   return (
     <a
       href={href}
       className={clsx(BASE, VARIANTS[variant], className)}
       target={newTab ? "_blank" : undefined}
-      rel={external ? "noopener noreferrer" : undefined}
+      rel={newTab ? "noopener noreferrer" : undefined}
     >
       {children}
     </a>

@@ -4,11 +4,14 @@
   "private": true,
   "description": "Personal portfolio of Avi Patel, Lead Product Engineer.",
   "scripts": {
+    "predev": "node scripts/sync-resume.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/sync-resume.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "resume": "node scripts/build-resume.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

@@ -175,3 +175,24 @@
   background-clip: text;
   color: transparent;
 }
+
+/* ---------------------------------------------------------------------------
+   Print (used to generate the résumé PDF)
+--------------------------------------------------------------------------- */
+@page {
+  size: A4;
+  margin: 11mm 13mm;
+}
+
+@media print {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background: #fff;
+    color: #262626;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

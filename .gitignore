@@ -40,3 +40,7 @@ next-env.d.ts
 
 # claude desktop app launch config
 /.claude/
+
+# generated copies of the root-level résumé and cover letter
+/public/Avi-Patel-Resume.pdf
+/public/Avi-Patel-Cover-Letter.pdf

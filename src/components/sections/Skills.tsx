@@ -6,7 +6,7 @@ import { FOCUS_AREAS, SKILL_GROUPS, type FocusLevel } from "@/constants/profile"
 
 const LEVELS: Record<FocusLevel, { label: string; width: string }> = {
   experienced: { label: "Experienced", width: "92%" },
-  beginner: { label: "Getting started", width: "22%" },
+  growing: { label: "Growing", width: "38%" },
 };
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -21,7 +21,7 @@ export const Skills = ({ yearsOfExperience }: { yearsOfExperience: number }) => 
       title="Skills & Tooling"
       lead="Deep frontend expertise, with backend work now entering the mix."
     >
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-3">
         {FOCUS_AREAS.map(({ id, title, icon: Icon, level, note }, index) => {
           const meta = LEVELS[level];
           const isExperienced = level === "experienced";
@@ -78,7 +78,7 @@ export const Skills = ({ yearsOfExperience }: { yearsOfExperience: number }) => 
         })}
       </div>
 
-      <div className="mt-6 grid gap-5 md:grid-cols-3">
+      <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
         {SKILL_GROUPS.map(({ id, title, icon: Icon, skills }, index) => (
           <Reveal key={id} delay={index * 0.08} className="h-full">
             <Card interactive className="flex h-full flex-col p-6 sm:p-7">

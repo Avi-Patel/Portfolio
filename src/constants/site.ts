@@ -13,9 +13,7 @@ import {
 
 const rawSiteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.NEXT_PUBLIC_VERCEL_URL
-    ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}`
-    : "http://localhost:3000");
+  "https://portfolio-avi-patels-projects.vercel.app";
 
 export const SITE = {
   name: "Avi Patel",
@@ -24,7 +22,6 @@ export const SITE = {
   title: "Avi Patel · Lead Product Engineer",
   description:
     "Portfolio of Avi Patel, Lead Product Engineer at Sprinklr. A frontend engineer specialising in React, Next.js, TypeScript and GraphQL, with 5+ years of experience shipping product features end to end.",
-  /** Absolute origin used for canonical and Open Graph URLs. Set NEXT_PUBLIC_SITE_URL in production. */
   url: rawSiteUrl.replace(/\/$/, ""),
   email: "patelavi8995@gmail.com",
   /** Start of professional experience, used to compute "X+ years". */
@@ -32,6 +29,8 @@ export const SITE = {
   twitterHandle: "@AviPatel7383",
   photo: "/avi-patel.jpg",
   ogImage: "/api/og",
+  resume: "/Avi-Patel-Resume.pdf",
+  coverLetter: "/Avi-Patel-Cover-Letter.pdf",
 } as const;
 
 export type SocialLink = {

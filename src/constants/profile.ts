@@ -1,4 +1,5 @@
 import {
+  Bot,
   Briefcase,
   Building2,
   Code,
@@ -21,15 +22,10 @@ export const HERO = {
   intro: (years: number) =>
     `I work as a Frontend Developer. With over ${years} years of experience, my portfolio includes expertise in a frontend technology stack like:`,
   stack: ["ReactJs", "NextJs", "Typescript", "GraphQL"],
-  /** Short note shown under the stack pills. */
   focusNote:
-    "Frontend specialist, now also taking on backend tickets in the CFM App.",
+    "Frontend specialist working frontend-heavy full-stack on the CFM App, with Java and GraphQL on the backend. I also build the AI tooling my team ships with, including an MR reviewer used by 20+ engineers.",
 } as const;
 
-/**
- * About-me paragraphs. Text wrapped in double asterisks is rendered as an
- * accent highlight (see `RichText`).
- */
 export const INTRO_PARAGRAPHS: readonly string[] = [
   "I'm **Avi Patel**, a passionate **Frontend** developer. I've been navigating the dynamic landscape of frontend development for the past several years.",
   "Over this period, I've been immersed in the ever-evolving world of frontend technologies, honing my skills in **Javascript**, **ReactJs**, **NextJs**, **Typescript** and **GraphQL** to transform design concepts into interactive and visually stunning websites, where I've not only mastered the fundamentals but also kept pace with the latest trends and technologies.",
@@ -58,8 +54,13 @@ export const AT_A_GLANCE: readonly GlanceItem[] = [
   },
   {
     label: "Expanding into",
-    value: "Backend development on the CFM App",
+    value: "Backend features in Java and GraphQL on the CFM App",
     icon: Server,
+  },
+  {
+    label: "Building",
+    value: "AI developer tooling used by 20+ engineers",
+    icon: Bot,
   },
   {
     label: "Education",
@@ -74,18 +75,16 @@ export const AT_A_GLANCE: readonly GlanceItem[] = [
   },
 ];
 
-export type FocusLevel = "experienced" | "beginner";
+export type FocusLevel = "experienced" | "growing";
 
 export type FocusArea = {
   id: string;
   title: string;
   icon: IconComponent;
   level: FocusLevel;
-  /** One-line context shown under the title. */
   note: (yearsOfExperience: number) => string;
 };
 
-/** Depth of experience per area, shown as a short strip above the skill cards. */
 export const FOCUS_AREAS: readonly FocusArea[] = [
   {
     id: "frontend",
@@ -95,11 +94,18 @@ export const FOCUS_AREAS: readonly FocusArea[] = [
     note: (years) => `${years}+ years · primary expertise`,
   },
   {
+    id: "ai",
+    title: "AI-assisted engineering",
+    icon: Bot,
+    level: "experienced",
+    note: () => "Agent skills · MR reviewer used by 20+ devs",
+  },
+  {
     id: "backend",
     title: "Backend",
     icon: Server,
-    level: "beginner",
-    note: () => "Recently started · CFM App tickets",
+    level: "growing",
+    note: () => "Java · GraphQL · CFM App features",
   },
 ];
 
@@ -115,7 +121,7 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
     id: "languages",
     title: "Languages",
     icon: Code,
-    skills: ["Javascript", "C++", "HTML", "MJML"],
+    skills: ["Javascript", "Typescript", "Java", "C++", "HTML", "MJML"],
   },
   {
     id: "technologies",
@@ -129,6 +135,19 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
       "Apollo GraphQL",
       "Webpack",
       "Jest",
+      "D3.js",
+      "Playwright",
+    ],
+  },
+  {
+    id: "ai-tooling",
+    title: "AI & Agents",
+    icon: Bot,
+    skills: [
+      "Claude Code",
+      "Cursor",
+      "Agent skills & subagents",
+      "MCP integrations",
     ],
   },
   {
@@ -142,8 +161,11 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
       "Github",
       "Jira",
       "Jenkins",
+      "Docker",
+      "Kubernetes",
       "Figma",
       "Storybook",
+      "Insomnia",
     ],
   },
 ];

@@ -1,17 +1,12 @@
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, Mail, Server } from "lucide-react";
+import { ArrowDown, FileDown, Mail, Server } from "lucide-react";
 
-import { LinkedinIcon } from "@/components/icons";
 import { ButtonLink, Container, Pill } from "@/components/ui";
 import { experiences, projectCount } from "@/constants/experience";
 import { HERO } from "@/constants/profile";
-import { SITE, SOCIAL_LINKS } from "@/constants/site";
+import { SITE } from "@/constants/site";
 
-/**
- * Entrance animation is pure CSS so the hero paints immediately on first load,
- * before any JavaScript has run. Each element gets a staggered delay.
- */
 const RISE = "animate-rise motion-reduce:animate-none";
 const delay = (step: number): CSSProperties => ({
   animationDelay: `${step * 90}ms`,
@@ -73,7 +68,6 @@ const Portrait = ({ years }: { years: number }) => (
 );
 
 export const Hero = ({ yearsOfExperience }: { yearsOfExperience: number }) => {
-  const linkedin = SOCIAL_LINKS.find((link) => link.id === "linkedin");
   const stats = getStats(yearsOfExperience);
 
   return (
@@ -154,17 +148,14 @@ export const Hero = ({ yearsOfExperience }: { yearsOfExperience: number }) => {
                 <ArrowDown className="size-4" aria-hidden />
                 View experience
               </ButtonLink>
-              <ButtonLink href={`mailto:${SITE.email}`} variant="secondary">
+              <ButtonLink href={SITE.resume} variant="secondary" newTab>
+                <FileDown className="size-4" aria-hidden />
+                Download résumé
+              </ButtonLink>
+              <ButtonLink href={`mailto:${SITE.email}`} variant="ghost">
                 <Mail className="size-4" aria-hidden />
                 Get in touch
               </ButtonLink>
-              {linkedin ? (
-                <ButtonLink href={linkedin.href} variant="ghost">
-                  <LinkedinIcon className="size-4" aria-hidden />
-                  LinkedIn
-                  <ArrowUpRight className="size-3.5" aria-hidden />
-                </ButtonLink>
-              ) : null}
             </div>
 
             <dl

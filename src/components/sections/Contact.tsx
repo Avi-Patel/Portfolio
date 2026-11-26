@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, FileDown, Mail } from "lucide-react";
 
 import { LinkedinIcon } from "@/components/icons";
 import { ButtonLink, Card, Reveal, Section } from "@/components/ui";
@@ -47,6 +47,10 @@ export const Contact = () => (
                 Connect on LinkedIn
               </ButtonLink>
             ) : null}
+            <ButtonLink href={SITE.resume} variant="ghost" newTab>
+              <FileDown className="size-4" aria-hidden />
+              Résumé
+            </ButtonLink>
           </div>
         </div>
       </Card>
